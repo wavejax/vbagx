@@ -2,9 +2,9 @@
 <app version="1">
   <name>Visual Boy Advance GX</name>
   <coder>Tantric</coder>
-  <version>3.0.6</version>
+  <version>3.0.6 custom</version>
   <release_date>20261118</release_date>
   <short_description>GBA/GBC/GB Emulator</short_description>
-  <long_description>A port of Visual Boy Advance - M to the Wii.</long_description>
+  <long_description>A port of Visual Boy Advance - M to the Wii. Custom build: press + or - in the game list to switch the preview picture (Screenshots / Covers / Artwork).</long_description>
   <ahb_access />
 </app>

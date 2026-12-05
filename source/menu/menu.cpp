@@ -1262,6 +1262,16 @@ static int MenuGameSelection()
 	buttonWindow.append(&hiddenHomeBtn);
 	#endif
 
+	// Custom build: press + or - in the game list to switch the preview picture
+	// between Screenshots, Covers and Artwork (as in the 2.x versions)
+	GuiTrigger trigPreviewToggle;
+	trigPreviewToggle.setButtonOnlyTrigger(-1, INPUT_BTN_PLUS | INPUT_BTN_MINUS);
+	GuiButton previewToggleBtn;
+	previewToggleBtn.setSoundOver(nullptr);
+	previewToggleBtn.setTrigger(&trigPreviewToggle);
+	previewToggleBtn.setSelectable(false);
+	buttonWindow.append(&previewToggleBtn);
+
 	DeviceCheckingScope deviceChecking;
 
 	GuiGameBrowser gameBrowser(MENU_LIST_W, MENU_LIST_H);
@@ -1431,6 +1441,13 @@ static int MenuGameSelection()
 			platform->getInput()->haltRumble();
 			deviceChecking.beginLeave();
 			platform->triggerExit();
+		}
+
+		if(previewToggleBtn.getState() == STATE::CLICKED) {
+			previewToggleBtn.resetState();
+			EmuSettings.previewImage = (EmuSettings.previewImage + 1) % PREVIEWIMAGE_LENGTH;
+			gameBrowser.refreshPreview();
+			SavePrefs(); // remember the choice (only written when it changed)
 		}
 
 		#ifdef __WIIU__
